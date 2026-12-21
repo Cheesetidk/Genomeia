@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <style>#canvas { touch-action: none; }</style>
+        <script>
+window.__GENOMEIA_BUILD = {"wasmSize": 5378320, "game": "alpha-0.2.4", "commit": "a410b270f4baac72a068bba1be5e8001e349521f", "branch": "alpha-0.2.4", "dirty": true, "uploadUrl": "https://199.189.252.141/upload"};
+window.__GENOMEIA_LOADING_TEXT = {"en": {"contextLost": "The browser reset the game's graphics (the graphics card couldn't keep up). Reload the page. If it keeps happening, try the native version for PC or Android on the game page.", "load": "Loading", "localFile": "The game can't run from a file on disk: the browser won't let it read its own files. Play it on itch.io or open it through a local web server.", "mb": "MB", "noWasmGc": "Your browser is too old for the game (no WebAssembly GC). Update it (Chrome 119+, Firefox 120+, Safari 18.2+) or try the native version for PC or Android on the game page.", "noWebgl2": "Your device or browser can't run the game: WebGL2 is not available (often because hardware acceleration is turned off in the browser settings). Try the native version for PC or Android on the game page.", "of": "of", "prepare": "Preparing the game… on a phone this can take up to a minute", "stalled": "Loading has stopped. Check your connection and reload the page."}, "ru": {"contextLost": "Браузер сбросил графику игры (видеокарта не справилась). Обновите страницу. Если повторяется — попробуйте нативную версию для ПК или Android на странице игры.", "load": "Загрузка", "localFile": "Игру нельзя запустить файлом с диска: браузер не даёт ей читать свои файлы. Играйте на itch.io или откройте её через локальный веб-сервер.", "mb": "МБ", "noWasmGc": "Браузер слишком старый для игры (нет WebAssembly GC). Обновите его (Chrome 119+, Firefox 120+, Safari 18.2+) или попробуйте нативную версию для ПК или Android на странице игры.", "noWebgl2": "Это устройство или браузер не поддерживает игру аппаратно: нет WebGL2 (часто из-за выключенного аппаратного ускорения в настройках браузера). Попробуйте нативную версию для ПК или Android на странице игры.", "of": "из", "prepare": "Подготовка игры… на телефоне это может занять до минуты", "stalled": "Загрузка остановилась. Проверьте интернет и обновите страницу."}, "es": {"contextLost": "El navegador reinició los gráficos del juego (la tarjeta gráfica no pudo con ellos). Recarga la página. Si vuelve a pasar, prueba la versión nativa para PC o Android en la página del juego.", "load": "Cargando", "localFile": "El juego no puede ejecutarse desde un archivo del disco: el navegador no le deja leer sus propios archivos. Juega en itch.io o ábrelo con un servidor web local.", "mb": "MB", "noWasmGc": "Tu navegador es demasiado antiguo para el juego (sin WebAssembly GC). Actualízalo (Chrome 119+, Firefox 120+, Safari 18.2+) o prueba la versión nativa para PC o Android en la página del juego.", "noWebgl2": "Tu dispositivo o navegador no puede ejecutar el juego: WebGL2 no está disponible (a menudo porque la aceleración por hardware está desactivada en el navegador). Prueba la versión nativa para PC o Android en la página del juego.", "of": "de", "prepare": "Preparando el juego… en un teléfono puede tardar hasta un minuto", "stalled": "La carga se ha detenido. Comprueba tu conexión y recarga la página."}, "id": {"contextLost": "Browser mengatur ulang grafis game (kartu grafis tidak sanggup). Muat ulang halaman. Jika terus terjadi, coba versi asli untuk PC atau Android di halaman game.", "load": "Memuat", "localFile": "Game tidak bisa dijalankan dari file di disk: peramban tidak mengizinkannya membaca file sendiri. Mainkan di itch.io atau buka lewat server web lokal.", "mb": "MB", "noWasmGc": "Browser Anda terlalu lama untuk game ini (tidak ada WebAssembly GC). Perbarui (Chrome 119+, Firefox 120+, Safari 18.2+) atau coba versi asli untuk PC atau Android di halaman game.", "noWebgl2": "Perangkat atau peramban Anda tidak dapat menjalankan game: WebGL2 tidak tersedia (sering karena akselerasi perangkat keras dimatikan di pengaturan peramban). Coba versi asli untuk PC atau Android di halaman game.", "of": "dari", "prepare": "Menyiapkan game… di ponsel ini bisa memakan waktu hingga satu menit", "stalled": "Pemuatan berhenti. Periksa koneksi Anda lalu muat ulang halaman."}, "de": {"contextLost": "Der Browser hat die Grafik des Spiels zurückgesetzt (die Grafikkarte kam nicht mit). Lade die Seite neu. Passiert es wieder, probiere die native Version für PC oder Android auf der Spielseite.", "load": "Laden", "localFile": "Das Spiel kann nicht als Datei von der Festplatte laufen: Der Browser lässt es seine eigenen Dateien nicht lesen. Spiele auf itch.io oder öffne es über einen lokalen Webserver.", "mb": "MB", "noWasmGc": "Dein Browser ist zu alt für das Spiel (kein WebAssembly GC). Aktualisiere ihn (Chrome 119+, Firefox 120+, Safari 18.2+) oder probiere die native Version für PC oder Android auf der Spielseite.", "noWebgl2": "Dein Gerät oder Browser kann das Spiel nicht ausführen: WebGL2 ist nicht verfügbar (oft, weil die Hardwarebeschleunigung in den Browsereinstellungen ausgeschaltet ist). Probiere die native Version für PC oder Android auf der Spielseite.", "of": "von", "prepare": "Spiel wird vorbereitet… auf dem Handy kann das bis zu einer Minute dauern", "stalled": "Das Laden ist stehen geblieben. Prüfe deine Verbindung und lade die Seite neu."}, "fr": {"contextLost": "Le navigateur a réinitialisé les graphismes du jeu (la carte graphique n'a pas suivi). Rechargez la page. Si cela se reproduit, essayez la version native pour PC ou Android sur la page du jeu.", "load": "Chargement", "localFile": "Le jeu ne peut pas se lancer depuis un fichier sur le disque : le navigateur ne le laisse pas lire ses propres fichiers. Jouez sur itch.io ou ouvrez-le via un serveur web local.", "mb": "Mo", "noWasmGc": "Votre navigateur est trop ancien pour le jeu (pas de WebAssembly GC). Mettez-le à jour (Chrome 119+, Firefox 120+, Safari 18.2+) ou essayez la version native pour PC ou Android sur la page du jeu.", "noWebgl2": "Votre appareil ou navigateur ne peut pas lancer le jeu : WebGL2 n’est pas disponible (souvent parce que l’accélération matérielle est désactivée dans le navigateur). Essayez la version native pour PC ou Android sur la page du jeu.", "of": "sur", "prepare": "Préparation du jeu… sur un téléphone, cela peut prendre jusqu’à une minute", "stalled": "Le chargement s’est arrêté. Vérifiez votre connexion et rechargez la page."}, "it": {"contextLost": "Il browser ha reimpostato la grafica del gioco (la scheda grafica non ce l'ha fatta). Ricarica la pagina. Se succede ancora, prova la versione nativa per PC o Android nella pagina del gioco.", "load": "Caricamento", "localFile": "Il gioco non può essere avviato da un file sul disco: il browser non gli permette di leggere i propri file. Gioca su itch.io o aprilo tramite un server web locale.", "mb": "MB", "noWasmGc": "Il tuo browser è troppo vecchio per il gioco (manca WebAssembly GC). Aggiornalo (Chrome 119+, Firefox 120+, Safari 18.2+) o prova la versione nativa per PC o Android nella pagina del gioco.", "noWebgl2": "Il tuo dispositivo o browser non può eseguire il gioco: WebGL2 non è disponibile (spesso perché l’accelerazione hardware è disattivata nel browser). Prova la versione nativa per PC o Android nella pagina del gioco.", "of": "di", "prepare": "Preparazione del gioco… su un telefono può richiedere fino a un minuto", "stalled": "Il caricamento si è interrotto. Controlla la connessione e ricarica la pagina."}, "pl": {"contextLost": "Przeglądarka zresetowała grafikę gry (karta graficzna nie nadążyła). Odśwież stronę. Jeśli to się powtarza, wypróbuj natywną wersję na PC lub Androida na stronie gry.", "load": "Wczytywanie", "localFile": "Gry nie da się uruchomić z pliku na dysku: przeglądarka nie pozwala jej czytać własnych plików. Zagraj na itch.io albo otwórz ją przez lokalny serwer WWW.", "mb": "MB", "noWasmGc": "Twoja przeglądarka jest za stara na tę grę (brak WebAssembly GC). Zaktualizuj ją (Chrome 119+, Firefox 120+, Safari 18.2+) lub wypróbuj natywną wersję na PC lub Androida na stronie gry.", "noWebgl2": "To urządzenie lub przeglądarka nie obsługuje gry sprzętowo: brak WebGL2 (często z powodu wyłączonej akceleracji sprzętowej w ustawieniach przeglądarki). Wypróbuj natywną wersję na PC lub Androida na stronie gry.", "of": "z", "prepare": "Przygotowywanie gry… na telefonie może to potrwać do minuty", "stalled": "Wczytywanie zatrzymało się. Sprawdź połączenie i odśwież stronę."}, "pt": {"contextLost": "O navegador reiniciou os gráficos do jogo (a placa de vídeo não aguentou). Recarregue a página. Se continuar acontecendo, experimente a versão nativa para PC ou Android na página do jogo.", "load": "Carregando", "localFile": "O jogo não pode ser executado a partir de um arquivo no disco: o navegador não deixa ele ler os próprios arquivos. Jogue no itch.io ou abra por um servidor web local.", "mb": "MB", "noWasmGc": "Seu navegador é antigo demais para o jogo (sem WebAssembly GC). Atualize-o (Chrome 119+, Firefox 120+, Safari 18.2+) ou experimente a versão nativa para PC ou Android na página do jogo.", "noWebgl2": "Seu dispositivo ou navegador não consegue rodar o jogo: o WebGL2 não está disponível (muitas vezes porque a aceleração de hardware está desligada no navegador). Experimente a versão nativa para PC ou Android na página do jogo.", "of": "de", "prepare": "Preparando o jogo… no celular isso pode levar até um minuto", "stalled": "O carregamento parou. Verifique sua conexão e recarregue a página."}, "vi": {"contextLost": "Trình duyệt đã đặt lại đồ họa của trò chơi (card đồ họa không đáp ứng kịp). Hãy tải lại trang. Nếu vẫn lặp lại, hãy thử phiên bản gốc cho PC hoặc Android trên trang trò chơi.", "load": "Đang tải", "localFile": "Không thể chạy trò chơi từ tệp trên ổ đĩa: trình duyệt không cho nó đọc các tệp của chính mình. Hãy chơi trên itch.io hoặc mở qua một máy chủ web cục bộ.", "mb": "MB", "noWasmGc": "Trình duyệt của bạn quá cũ để chơi (không có WebAssembly GC). Hãy cập nhật (Chrome 119+, Firefox 120+, Safari 18.2+) hoặc thử phiên bản gốc cho PC hoặc Android trên trang trò chơi.", "noWebgl2": "Thiết bị hoặc trình duyệt của bạn không chạy được trò chơi: không có WebGL2 (thường do tăng tốc phần cứng bị tắt trong cài đặt trình duyệt). Hãy thử phiên bản gốc cho PC hoặc Android trên trang trò chơi.", "of": "/", "prepare": "Đang chuẩn bị trò chơi… trên điện thoại có thể mất tới một phút", "stalled": "Quá trình tải đã dừng. Hãy kiểm tra kết nối và tải lại trang."}, "tr": {"contextLost": "Tarayıcı oyunun grafiklerini sıfırladı (ekran kartı yetişemedi). Sayfayı yenileyin. Tekrarlarsa oyun sayfasındaki PC veya Android için yerel sürümü deneyin.", "load": "Yükleniyor", "localFile": "Oyun diskteki bir dosyadan çalıştırılamaz: tarayıcı kendi dosyalarını okumasına izin vermiyor. itch.io üzerinde oynayın ya da yerel bir web sunucusuyla açın.", "mb": "MB", "noWasmGc": "Tarayıcınız oyun için çok eski (WebAssembly GC yok). Güncelleyin (Chrome 119+, Firefox 120+, Safari 18.2+) veya oyun sayfasındaki PC veya Android için yerel sürümü deneyin.", "noWebgl2": "Cihazınız veya tarayıcınız oyunu çalıştıramıyor: WebGL2 yok (çoğu zaman tarayıcı ayarlarında donanım hızlandırma kapalı olduğu için). Oyun sayfasındaki PC veya Android için yerel sürümü deneyin.", "of": "/", "prepare": "Oyun hazırlanıyor… telefonda bu bir dakikaya kadar sürebilir", "stalled": "Yükleme durdu. Bağlantınızı kontrol edip sayfayı yenileyin."}, "sah": {"contextLost": "Браузер оонньуу графикатын саҥаттан холбоото (видеокарта кыайбата). Сирэйи саҥаттан аһыҥ. Хатыланнаҕына, оонньуу сирэйигэр ПК эбэтэр Android туһунан нативнай барылын боруобалааҥ.", "load": "Хачайдааһын", "localFile": "Оонньууну дискэттэн билэнэн саҕалыыр сатаммат: браузер кини бэйэтин билэлэрин ааҕарыгар көҥүллээбэт. itch.io-ҕа оонньооҥ эбэтэр локальнай веб-сервер нөҥүө арыйыҥ.", "mb": "МБ", "noWasmGc": "Браузер оонньуу туһугар наһаа эргэ (WebAssembly GC суох). Саҥардыҥ (Chrome 119+, Firefox 120+, Safari 18.2+) эбэтэр оонньуу сирэйигэр ПК эбэтэр Android туһунан нативнай барылын боруобалааҥ.", "noWebgl2": "Бу тэрил эбэтэр браузер оонньууну аппаратнай өттүнэн өйөөбөт: WebGL2 суох (үксүгэр браузер туруорууларыгар аппаратнай түргэтэтии араарыллыбыт буолан). Оонньуу сирэйигэр ПК эбэтэр Android туһугар нативнай барылы боруобалааҥ.", "of": "иһиттэн", "prepare": "Оонньуу бэлэмнэнэр… төлөпүөҥҥэ бу биир мүнүүтэҕэ диэри ылыан сөп", "stalled": "Хачайдааһын тохтоото. Интернеккитин бэрэбиэркэлээҥ уонна сирэйи саҥардыҥ."}, "ja": {"contextLost": "ブラウザがゲームのグラフィックをリセットしました（グラフィックカードが処理しきれませんでした）。ページを再読み込みしてください。繰り返す場合は、ゲームページのPC版またはAndroid版をお試しください。", "load": "読み込み中", "localFile": "ディスク上のファイルからはゲームを起動できません。ブラウザーがゲーム自身のファイルの読み込みを許可しないためです。itch.ioで遊ぶか、ローカルのWebサーバーで開いてください。", "mb": "MB", "noWasmGc": "このブラウザはゲームには古すぎます（WebAssembly GC 非対応）。ブラウザを更新するか（Chrome 119+、Firefox 120+、Safari 18.2+）、ゲームページのPC版またはAndroid版をお試しください。", "noWebgl2": "このデバイスまたはブラウザーではゲームを実行できません。WebGL2が使えません(ブラウザー設定でハードウェアアクセラレーションがオフになっていることがよくあります)。ゲームのページにあるPC版またはAndroid版をお試しください。", "of": "/", "prepare": "ゲームを準備しています… スマートフォンでは最大1分かかることがあります", "stalled": "読み込みが止まりました。接続を確認して、ページを再読み込みしてください。"}, "ko": {"contextLost": "브라우저가 게임 그래픽을 초기화했습니다(그래픽 카드가 감당하지 못했습니다). 페이지를 새로고침하세요. 계속 반복되면 게임 페이지에서 PC 또는 Android용 네이티브 버전을 사용해 보세요.", "load": "불러오는 중", "localFile": "디스크의 파일로는 게임을 실행할 수 없습니다. 브라우저가 게임이 자신의 파일을 읽지 못하게 합니다. itch.io에서 플레이하거나 로컬 웹 서버로 여세요.", "mb": "MB", "noWasmGc": "브라우저가 게임을 실행하기에 너무 오래되었습니다(WebAssembly GC 없음). 브라우저를 업데이트하거나(Chrome 119+, Firefox 120+, Safari 18.2+) 게임 페이지에서 PC 또는 Android용 네이티브 버전을 사용해 보세요.", "noWebgl2": "이 기기나 브라우저에서는 게임을 실행할 수 없습니다. WebGL2를 사용할 수 없습니다(브라우저 설정에서 하드웨어 가속이 꺼져 있는 경우가 많습니다). 게임 페이지에서 PC 또는 Android용 버전을 사용해 보세요.", "of": "/", "prepare": "게임을 준비하는 중… 휴대폰에서는 최대 1분이 걸릴 수 있습니다", "stalled": "불러오기가 멈췄습니다. 연결을 확인하고 페이지를 새로 고치세요."}, "zh": {"contextLost": "网页关闭了游戏的图形(显卡跟不上)。请刷新页面。如果再次出现，请在游戏页面试试 PC 或 Android 版本。", "load": "正在加载", "localFile": "无法从磁盘上的文件运行游戏：网页不能读取游戏自己的文件。请在 itch.io 上游玩，或通过本地网页服务器打开。", "mb": "MB", "noWasmGc": "此网页程序太旧，无法运行游戏(没有 WebAssembly GC)。请更新(Chrome 119+、Firefox 120+、Safari 18.2+)，或在游戏页面试试 PC 或 Android 版本。", "noWebgl2": "此设备或网页不支持运行游戏：没有 WebGL2(常常是因为在设置中关闭了硬件加速)。请在游戏页面试试 PC 或 Android 版本。", "of": "/", "prepare": "正在准备游戏… 在手机上可能需要一分钟", "stalled": "加载已停止。请检查网络连接并刷新页面。"}};
+// Экран загрузки поверх холста — до первого кадра меню.
+//
+// ЗАЧЕМ (08.12, автор: «между загрузкой libgdx и меню чёрный экран — человек думает, что всё
+// зависло»; затем «показывать не просто круг, а реальные проценты загруженных данных»). После
+// предзагрузки ресурсов игра одним длинным кадром собирает шрифты, фон микроскопа и меню (на ПК
+// ~1.5 с, на телефоне дольше) — холст в это время ничего не рисует. Пока игра занята, страница тоже
+// не перерисовывается, но анимация вращения (transform) идёт в потоке композитора браузера — круг
+// крутится и тогда.
+//
+// ПРОЦЕНТЫ — ПО БАЙТАМ. Скачивается код игры (app.wasm, размер вписывает сборка —
+// window.__GENOMEIA_BUILD.wasmSize) и файлы списка предзагрузки assets/preload.txt (в строке списка —
+// размер файла). Код игры качается через fetch — он перехвачен и читается потоком; файлы — через
+// XMLHttpRequest gdx-teavm — у них считаются события progress, а по завершении берётся точный
+// размер из списка (браузер может считать сжатые байты). Байты — разжатые, как в сборке.
+//
+// Убирает экран игра — window.genomeiaLoaded() после первого показанного кадра
+// (TeaVMLauncher.WebGame.render); ошибку запуска показывает startup-diag.js и тоже убирает экран.
+//
+// ЯЗЫК. Тексты — ключи web.loading.* из MyBundle*.properties, сборка вписывает их в страницу
+// (window.__GENOMEIA_LOADING_TEXT, TeaVMBuilder.loadingTextScript). Язык — тот, что игрок выбрал в
+// игре (gdx-teavm хранит настройки в localStorage: «pref:app:genomeia:language» + «s» — тип строки,
+// UserPreferences.LANGUAGE), иначе язык браузера, иначе английский.
+//
+// НЕ ЗАГРУЗИТСЯ НИКОГДА — так и сказать, а не крутить круг: страница открыта файлом с диска
+// (браузер не даёт читать соседние файлы; 08.12 автор открыл index.html из zip — «бесконечная
+// загрузка») или 30 с не пришло ни байта.
+(function () {
+  // ХРАНИЛИЩЕ ЗАКРЫТО БРАУЗЕРОМ (09.12, itch-6, Firefox на Windows ARM: «The operation is insecure» при старте). Когда
+  // закрыты куки сторонних сайтов, а itch.io показывает игру во фрейме с другого адреса, само обращение к localStorage
+  // бросает SecurityError — а настройки игры gdx-teavm хранит там (WebPreferences), и игра упала бы на первом же чтении
+  // настроек. Тогда — хранилище в памяти: игра идёт, настройки живут до закрытия страницы. Файлы игрока (IndexedDB)
+  // в этом случае тоже не сохраняются — это WebStorage.loadAll.
+  //
+  // IndexedDB при запрете бросает прямо из indexedDB.open, а файловая система gdx-teavm (LocalDBStorage) открывает свою
+  // базу при старте игры и ждёт ошибку только событием onerror — исключение роняло запуск. Поэтому open обёрнут: вместо
+  // исключения — запрос, который сразу завершается ошибкой; так обе базы (наша и gdx-teavm) идут по пути «нет базы».
+  (function () {
+    function failed(err) {
+      var req = { result: null, error: err, readyState: 'done', source: null, transaction: null,
+        onerror: null, onsuccess: null, onupgradeneeded: null, onblocked: null };
+      setTimeout(function () { if (req.onerror) req.onerror({ type: 'error', target: req }); }, 0);
+      return req;
+    }
+    var idb;
+    try { idb = window.indexedDB; } catch (e) {
+      try { Object.defineProperty(window, 'indexedDB', { configurable: true, value: { open: function () { return failed(e); } } }); } catch (e2) {}
+      window.__genomeiaNoIndexedDb = true;
+      return;
+    }
+    if (!idb || typeof idb.open !== 'function') return;
+    var open0 = idb.open;
+    try {
+      idb.open = function () {
+        try { return open0.apply(idb, arguments); } catch (e) { window.__genomeiaNoIndexedDb = true; return failed(e); }
+      };
+    } catch (e) { /* не вышло — WebStorage.loadAll поймает своё, а gdx-teavm упадёт с понятной причиной в отчёте */ }
+  })();
+  (function () {
+    try { if (window.localStorage) return; } catch (e) { /* закрыто — подменить */ }
+    var data = {}, keys = [];
+    var mem = {
+      getItem: function (k) { k = String(k); return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
+      setItem: function (k, v) { k = String(k); if (!Object.prototype.hasOwnProperty.call(data, k)) keys.push(k); data[k] = String(v); },
+      removeItem: function (k) { k = String(k); if (!Object.prototype.hasOwnProperty.call(data, k)) return; delete data[k]; keys.splice(keys.indexOf(k), 1); },
+      key: function (i) { return i >= 0 && i < keys.length ? keys[i] : null; },
+      clear: function () { data = {}; keys = []; }
+    };
+    Object.defineProperty(mem, 'length', { get: function () { return keys.length; } });
+    try {
+      Object.defineProperty(window, 'localStorage', { configurable: true, value: mem });
+      window.__genomeiaMemoryStorage = true;
+    } catch (e) { /* не вышло — игра упадёт на настройках, отчёт скажет почему */ }
+  })();
+  var all = window.__GENOMEIA_LOADING_TEXT || {};
+  function pick() {
+    var tags = [];
+    try { tags.push(localStorage.getItem('pref:app:genomeia:languages') || ''); } catch (e) {}
+    (navigator.languages || [navigator.language || '']).forEach(function (l) { tags.push(String(l).toLowerCase()); });
+    for (var i = 0; i < tags.length; i++) {
+      var t = tags[i];
+      if (!t) continue;
+      if (all[t]) return all[t];
+      var base = t.split(/[-_]/)[0];
+      if (all[base]) return all[base];
+    }
+    return all.en || {};
+  }
+  var T = pick();
+  T.load = T.load || 'Loading';
+  T.of = T.of || 'of';
+  T.mb = T.mb || 'MB';
+  T.prepare = T.prepare || 'Preparing the game…';
+  var localFile = location.protocol === 'file:';
+  window.__genomeiaLocalFile = localFile;
+
+  // БЕЗ WebGL2 ИГРУ НЕ ЗАПУСКАТЬ (08.12, отчёт игрока с itch.io: Chrome на Windows без WebGL2 — чаще
+  // всего выключено аппаратное ускорение; загрузка шла дальше и падала «pixelStorei is not defined»).
+  // Автор: «говорил, что игра аппаратно не поддерживается, попробуйте нативную версию». Проверка —
+  // пробный контекст на отдельном холсте (сразу отпускается). Нет — старт игры (слушатель load
+  // шаблона gdx-teavm) не вызывается: наш слушатель стоит раньше и обрывает событие.
+  var webgl2 = (function () {
+    try {
+      var gl = document.createElement('canvas').getContext('webgl2');
+      if (!gl) return false;
+      var lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      return true;
+    } catch (e) { return false; }
+  })();
+  window.__genomeiaNoWebgl2 = !webgl2;
+  // БЕЗ WebAssembly GC ИГРУ ТОЖЕ НЕ ЗАПУСКАТЬ (08.12, игрок с itch.io: Android 13, браузер HeyTap на Chrome 115 —
+  // «CompileError: Unknown type code 0x5e», красная панель и отчёт как о падении). Код игры собран в wasm с GC:
+  // старому браузеру его не прочитать никак. Модуль с одним типом struct {} принимает только браузер с GC.
+  var wasmGc = (function () {
+    try {
+      return typeof WebAssembly === 'object' &&
+        WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 3, 1, 0x5f, 0]));
+    } catch (e) { return false; }
+  })();
+  window.__genomeiaNoWasmGc = !wasmGc;
+  var startable = webgl2 && wasmGc;
+  if (!startable && !localFile) {
+    window.addEventListener('load', function (e) { e.stopImmediatePropagation(); }, true);
+  }
+
+  var style = document.createElement('style');
+  style.textContent =
+    '#genomeia-loading{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;' +
+    'justify-content:center;gap:18px;background:#0b0b10;color:#d8c9a0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;' +
+    'transition:opacity .35s ease}' +
+    '#genomeia-loading.done{opacity:0;pointer-events:none}' +
+    '#genomeia-loading .t{font-size:28px;font-weight:700;letter-spacing:.12em;color:#b9a473}' +
+    '#genomeia-loading .s{width:44px;height:44px;border-radius:50%;border:4px solid rgba(185,164,115,.2);' +
+    'border-top-color:#b9a473;animation:genomeia-spin .9s linear infinite;will-change:transform}' +
+    '#genomeia-loading .b{width:min(320px,70vw);height:6px;border-radius:3px;background:rgba(185,164,115,.18);overflow:hidden}' +
+    '#genomeia-loading .b i{display:block;height:100%;width:0;background:#b9a473;transition:width .2s}' +
+    '#genomeia-loading .m{min-height:1.4em;text-align:center;padding:0 16px;opacity:.85;font-variant-numeric:tabular-nums}' +
+    '@keyframes genomeia-spin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(style);
+
+  var root, bar, msg;
+  function build() {
+    var fallback = document.getElementById('genomeia-boot');
+    if (fallback && fallback.parentNode) fallback.parentNode.removeChild(fallback);
+    // Убрать экран велели раньше, чем появился <body> (ошибка в скрипте из <head>): не создавать его вовсе —
+    // иначе «Загрузка…» висела бы поверх игры навсегда (hide без root ничего не убирает; 09.12).
+    if (finished) return;
+    root = document.createElement('div');
+    root.id = 'genomeia-loading';
+    root.innerHTML = '<div class="t">GENOMEIA</div><div class="s"></div><div class="b"><i></i></div><div class="m"></div>';
+    bar = root.querySelector('.b i');
+    msg = root.querySelector('.m');
+    msg.textContent = T.load + '…';
+    document.body.appendChild(root);
+    if (localFile) stop(T.localFile);
+    else if (!wasmGc) stop(T.noWasmGc);
+    else if (!webgl2) stop(T.noWebgl2);
+    else render();
+  }
+
+  /** Загрузка не пойдёт: круг остановить, полосу убрать, объяснить словами. */
+  var stopped = false;
+  function stop(text) {
+    if (stopped || finished || !root) return;
+    stopped = true;
+    root.querySelector('.s').style.animation = 'none';
+    root.querySelector('.s').style.borderTopColor = 'rgba(185,164,115,.2)';
+    root.querySelector('.b').style.display = 'none';
+    msg.style.maxWidth = '560px';
+    msg.textContent = text || '';
+  }
+  window.genomeiaLoadingStop = stop;
+  window.genomeiaLoadFailed = function () { window.__genomeiaAssetFailed = true; stop(T.stalled); };
+  if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
+
+  var finished = false, hideTimer = 0;
+  function hide() {
+    if (finished) return;
+    finished = true;
+    if (!root) return;
+    root.classList.add('done');
+    hideTimer = setTimeout(function () { if (root && root.parentNode) root.parentNode.removeChild(root); }, 400);
+  }
+  window.genomeiaLoaded = function () {
+    hide();
+    if (window.genomeiaStartupReady) window.genomeiaStartupReady();
+  };
+  window.genomeiaLoadingHide = hide;
+
+  // ГРАФИКУ СБРОСИЛ БРАУЗЕР (08.12, отчёт игрока: Linux, Chromium — фон меню отрисовал микроскоп, затем
+  // сборка отладочных шейдеров вернула пустые журналы, игра упала «Debug shader compilation failed»).
+  // Пустой журнал шейдера — так WebGL отвечает при потерянном контексте: видеокарта не справилась, и
+  // браузер сбросил графику. Вернуть её игре нельзя (все текстуры и шейдеры пропали) — только
+  // перезагрузка страницы. Значит, не красная панель с крашем, а тот же экран, что при загрузке, и
+  // понятные слова. Пробные холсты проверок (не в документе) сюда не попадают: их событие не проходит
+  // через document.
+  var lostShown = false;
+  function contextLost() {
+    if (lostShown) return;
+    lostShown = true;
+    window.__genomeiaContextLost = true;
+    if (!document.body) return;
+    clearTimeout(hideTimer);
+    if (!root || !root.parentNode) {
+      root = document.createElement('div');
+      root.id = 'genomeia-loading';
+      root.innerHTML = '<div class="t">GENOMEIA</div><div class="s"></div><div class="b"><i></i></div><div class="m"></div>';
+      bar = root.querySelector('.b i');
+      msg = root.querySelector('.m');
+      document.body.appendChild(root);
+    }
+    root.classList.remove('done');
+    finished = false;
+    stopped = false;
+    stop(T.contextLost || 'The browser reset the graphics. Reload the page.');
+  }
+  window.genomeiaContextLost = contextLost;
+
+  // СТРАНИЦА УШЛА — СОБЫТИЕ ВИДИМОСТИ ДО gdx-teavm НЕ ДОХОДИТ (08.12, отчёт с itch.io на сборке c11e97e8: «RuntimeError:
+  // dereferencing a null pointer» дважды в WebApplication.handleEvent). На pagehide gdx-teavm выгружает игру и обнуляет
+  // её слушатель, а его же обработчик visibilitychange потом зовёт у слушателя pause()/resume() без проверки — уход со
+  // страницы и возврат (кнопка «Назад», кэш страниц браузера) роняли её. Наш перехват стоит на window в фазе захвата —
+  // раньше обработчика на document. Вернулась из кэша страниц — игра уже выгружена: перезагрузить, а не показать мёртвую.
+  var pageGone = false;
+  window.addEventListener('pagehide', function () { pageGone = true; }, true);
+  window.addEventListener('visibilitychange', function (e) { if (pageGone) e.stopImmediatePropagation(); }, true);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+  document.addEventListener('webglcontextlost', function (e) {
+    if (e.target && e.target.isConnected) contextLost();
+  }, true);
+
+  // ---- байты ----
+  var info = window.__GENOMEIA_BUILD || {};
+  var wasmTotal = info.wasmSize || 0, wasmLoaded = 0;
+  var sizes = null, assetsTotal = 0;        // путь из preload.txt → размер
+  var assetLoaded = {};                     // путь → скачано байт
+  var pending = 0;
+  var lastBytes = -1, lastChange = Date.now();
+  var pendingWasmRequest = null;
+  // Ни байта за 30 с, а качать ещё есть что — загрузка встала (сеть пропала, сервер не отвечает).
+  //
+  // ВКЛАДКА В ФОНЕ НЕ СЧИТАЕТСЯ (08.12, нашёл BUILD на itch.io: игру открыли и переключились на другую вкладку —
+  // вернулись к «Загрузка остановилась», хотя сеть была). Скрытую вкладку браузер тормозит: и скачивание, и таймеры.
+  // Пока document.hidden, отсчёт стоит; после возвращения он начинается заново.
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) lastChange = Date.now(); });
+  setInterval(function () {
+    if (finished || stopped || localFile || !startable) return;
+    if (document.hidden) { lastChange = Date.now(); return; }
+    var now = wasmLoaded;
+    for (var k in assetLoaded) now += assetLoaded[k];
+    var preparing = sizes && assetsTotal && wasmLoaded >= wasmTotal &&
+      Object.keys(sizes).every(function (k) { return assetLoaded[k] >= sizes[k]; });
+    if (now !== lastBytes) { lastBytes = now; lastChange = Date.now(); return; }
+    // После последнего байта ждём ещё первую отрисовку. Раньше preparing
+    // каждую проверку обнулял таймер, даже когда запуск уже не продвигался.
+    if (Date.now() - lastChange > (preparing ? 90000 : 30000)) {
+      // 7b0ba55e. Если fetch завис, его promise сам не отклоняется. Отменяем
+      // только свой запрос, пока есть попытки. Фоновая вкладка сюда не попадает.
+      if (pendingWasmRequest) {
+        pendingWasmRequest.abort();
+        pendingWasmRequest = null;
+        lastChange = Date.now();
+        return;
+      }
+      if (!preparing) {
+        // Общая сумма байтов не различает недокачанный Wasm и остановку очереди ресурсов.
+        var notes = window.__genomeiaLoadNotes = window.__genomeiaLoadNotes || [];
+        var left = sizes ? Object.keys(sizes).filter(function (p) { return (assetLoaded[p] || 0) < sizes[p]; }).length : '?';
+        notes.push('app.wasm: ' + wasmLoaded + '/' + wasmTotal + ' bytes, assets pending: ' + left);
+        stop(T.stalled);
+      }
+      if (window.genomeiaStartupStalled) window.genomeiaStartupStalled(now, !!preparing);
+    }
+  }, 2000);
+
+  function render() {
+    if (finished || stopped || !bar) return;
+    if (pending) return;
+    pending = requestAnimationFrame(function () {
+      pending = 0;
+      if (finished || stopped || !bar) return;
+      var total = wasmTotal + assetsTotal;
+      var got = Math.min(wasmLoaded, wasmTotal);
+      for (var k in assetLoaded) got += sizes && sizes[k] ? Math.min(assetLoaded[k], sizes[k]) : 0;
+      if (!total) { msg.textContent = T.load + '…'; return; }
+      var p = Math.min(1, got / total);
+      bar.style.width = (p * 100).toFixed(1) + '%';
+      var allAssets = sizes && assetsTotal && Object.keys(sizes).every(function (k) { return assetLoaded[k] >= sizes[k]; });
+      msg.textContent = allAssets && wasmLoaded >= wasmTotal ? T.prepare
+        : T.load + ' ' + Math.floor(p * 100) + '% · ' + (got / 1048576).toFixed(1) + ' ' + T.of + ' ' +
+          (total / 1048576).toFixed(1) + ' ' + T.mb;
+    });
+  }
+  function assetPath(url) {
+    var m = /(?:^|\/)assets\/(.+)$/.exec(String(url).split(/[?#]/)[0]);
+    if (!m) return null;
+    try { return decodeURIComponent(m[1]).replace(/^\/+/, ''); } catch (_) { return null; }
+  }
+
+  // Код игры: fetch(app.wasm) читается потоком — так видно, сколько уже пришло.
+  //
+  // ОБРЫВ СВЯЗИ ПОСРЕДИ СКАЧИВАНИЯ (09.12, отчёт с itch.io: Edge 158 — «unhandled: TypeError: network error», красная
+  // панель и отчёт как о падении игры). Так Chrome отклоняет чтение тела ответа, когда соединение рвётся на середине
+  // (в Firefox — «NetworkError…», в Safari — «Load failed»). Это не ошибка игры: код скачивается заново, до двух раз
+  // (через 1 и 2 с), а если связи так и нет — экран загрузки говорит «проверьте интернет» (T.stalled), и
+  // startup-diag.js не шлёт отчёт (__genomeiaNetworkFailed).
+  var fetch0 = window.fetch;
+  if (fetch0 && window.ReadableStream) {
+    window.fetch = function (input, init) {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      if (!/app\.wasm(\?|$)/.test(url) || finished) return fetch0.apply(this, arguments);
+      var self = this, tries = 0;
+      var signal = (init && init.signal) || (input && input.signal);
+      var notes = window.__genomeiaLoadNotes = window.__genomeiaLoadNotes || [];
+      function attempt() {
+        wasmLoaded = 0;
+        // Повторно запрашиваем файл у сервера, даже если браузер закэшировал 404 во время выкладки.
+        var options = tries ? Object.assign({}, init, {cache: 'reload'}) : init;
+        var controller = !signal && typeof AbortController !== 'undefined' && tries < 2
+          ? new AbortController() : null;
+        if (controller) options = Object.assign({}, options, {signal: controller.signal});
+        pendingWasmRequest = controller;
+        lastChange = Date.now();
+        function checkSize() {
+          // daa1193f. Ответ 200 мог закончиться посреди секции Code без ошибки сети.
+          // Сравниваем распакованные байты с размером итогового файла из этой сборки.
+          if (wasmTotal && wasmLoaded !== wasmTotal) {
+            var error = new Error('app.wasm: ' + wasmLoaded + '/' + wasmTotal + ' bytes');
+            notes.push(error.message + ', попытка ' + (tries + 1));
+            error.wasmDownloadError = true;
+            throw error;
+          }
+        }
+        return fetch0.call(self, input, options).then(function (r) {
+          if (!r.ok) {
+            // Safari компилировал страницу ошибки как wasm и сообщал о неверном MIME (485385d1).
+            var message = 'app.wasm: HTTP ' + r.status + (r.statusText ? ' ' + r.statusText : '');
+            notes.push(message + ', попытка ' + (tries + 1));
+            var failure = new Error(message);
+            failure.wasmDownloadError = true;
+            throw failure;
+          }
+          if (!r.body) {
+            wasmLoaded = 0;
+            checkSize();
+            return r;
+          }
+          var reader = r.body.getReader(), chunks = [];
+          function pump() {
+            return reader.read().then(function (step) {
+              if (step.done) {
+                checkSize();
+                return new Response(new Blob(chunks), { status: 200, headers: { 'Content-Type': 'application/wasm' } });
+              }
+              chunks.push(step.value);
+              wasmLoaded += step.value.length;
+              render();
+              return pump();
+            });
+          }
+          return pump();
+        }).finally(function () {
+          if (pendingWasmRequest === controller) pendingWasmRequest = null;
+        }).catch(function (e) {
+          if (signal && signal.aborted) throw e;
+          if (controller && controller.signal.aborted) notes.push('app.wasm: timeout, попытка ' + (tries + 1));
+          if (++tries <= 2) return new Promise(function (ok) { setTimeout(ok, 1000 * tries); }).then(attempt);
+          // Сохраняем отчёт об ошибке сервера. Только обрыв без ответа считаем потерей сети.
+          if (e && e.wasmDownloadError) {
+            stop(T.stalled);
+            throw e;
+          }
+          window.__genomeiaNetworkFailed = true;
+          stop(T.stalled);
+          throw e;
+        });
+      }
+      return attempt();
+    };
+  }
+
+  // ChromeOS, 94be86b4 и 9a3c2b21. В 32-битной вкладке может не найтись
+  // адресного пространства для линейной памяти с обычным потолком TeaVM 2 ГиБ.
+  // У 8fa31899 отказала и попытка с 512 МиБ. Подбираем память до повторной
+  // загрузки модуля, чтобы не скачивать и не компилировать его для каждого лимита.
+  window.genomeiaLoadWasm = function (path) {
+    function allocationFailed(e) {
+      return e instanceof RangeError && /WebAssembly\.Memory\(\): could not allocate memory/.test(e.message);
+    }
+    return TeaVM.wasmGC.load(path).catch(function (error) {
+      if (!allocationFailed(error)) throw error;
+      for (var mib = 512; mib >= 128; mib /= 2) {
+        (window.__genomeiaLoadNotes = window.__genomeiaLoadNotes || []).push('Wasm memory: retry, max ' + mib + ' MiB');
+        var memory;
+        try {
+          // Страница Wasm равна 64 КиБ. Начальные 4 МиБ покрывают минимум app.wasm,
+          // совместимость импорта проверяет wasm.cjs на настоящей сборке.
+          memory = new WebAssembly.Memory({ initial: 64, maximum: mib * 16 });
+        } catch (e) {
+          if (!allocationFailed(e) || mib === 128) throw e;
+          continue;
+        }
+        return TeaVM.wasmGC.load(path, { memory: { external: memory, maxSize: mib * 1024 * 1024 } });
+      }
+    });
+  };
+
+  // Ресурсы: XMLHttpRequest gdx-teavm.
+  var open0 = XMLHttpRequest.prototype.open, send0 = XMLHttpRequest.prototype.send;
+  var missing = Object.create(null);
+  window.genomeiaAssetSize = function (path) { return sizes && sizes[path] || 0; };
+  XMLHttpRequest.prototype.open = function (method, url) {
+    var path = this.__genomeiaAsset = finished || method !== 'GET' ? null : assetPath(url);
+    // GamePreloader даёт файлу ещё одну попытку. Обходим кэш после сбоя.
+    if (path && missing[path] && typeof url === 'string' && !/[?#]/.test(url)) {
+      arguments[1] = url + '?genomeia-retry=1';
+    }
+    return open0.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function () {
+    var path = this.__genomeiaAsset, xhr = this;
+    if (path && path !== 'preload.txt') {
+      xhr.addEventListener('progress', function (e) { assetLoaded[path] = Math.max(assetLoaded[path] || 0, e.loaded); render(); });
+      xhr.addEventListener('loadend', function () {
+        if (xhr.status === 200) {
+          var expected = window.genomeiaAssetSize(path);
+          if (xhr.responseType === 'arraybuffer' && (!xhr.response || xhr.response.byteLength < (expected || 1))) {
+            missing[path] = true;
+            assetLoaded[path] = 0;
+          } else assetLoaded[path] = expected || (assetLoaded[path] || 0);
+        }
+        else if (!finished && (xhr.status === 404 || xhr.status === 0 || xhr.status >= 500)) {
+          missing[path] = true;
+          assetLoaded[path] = 0;
+          var notes = window.__genomeiaLoadNotes = window.__genomeiaLoadNotes || [];
+          if (notes.length < 12 && /^[a-zA-Z0-9_./-]{1,120}$/.test(path)) notes.push(path + ': HTTP ' + xhr.status);
+        }
+        render();
+      });
+    }
+    return send0.apply(this, arguments);
+  };
+
+  // Размеры файлов предзагрузки — из того же списка, что читает gdx-teavm.
+  fetch0.call(window, 'assets/preload.txt').then(function (r) { return r.ok ? r.text() : ''; }).then(function (text) {
+    var map = {}, sum = 0;
+    text.split('\n').forEach(function (line) {
+      var t = line.split(':');
+      if (t.length !== 5) return;
+      var path = t[2].trim().replace(/^\/+/, ''), size = parseInt(t[3], 10) || 0;
+      if (!path || path === 'preload.txt') return;
+      map[path] = size;
+      sum += size;
+    });
+    sizes = map;
+    assetsTotal = sum;
+    render();
+  }).catch(function () {});
+})();
+        </script>
+        <script>
+// Причина неудачного запуска — на экран, а не только в консоль браузера.
+//
+// ЗАЧЕМ. При любой ошибке до первого кадра веб-версия показывала чёрный экран, а текст ошибки был
+// только в консоли. На iPhone консоль открывается лишь с Mac (Safari → «Разработка»), и игроки
+// присылали «чёрный экран» без причины (08.12, iPhone XR, iOS 18.7.6). Здесь:
+//  - ошибки страницы, отклонённые промисы и сообщения об исключениях игры выводятся поверх холста;
+//  - до загрузки игры проверяется, что умеет браузер (WebAssembly GC, WebGL2, рисование во float);
+//  - этап запуска пишется в localStorage: следующий запуск знает, на каком этапе оборвался прошлый
+//    (на экран не выводится — чаще всего страницу просто закрыли; строка идёт в отчёт и ?diag=1);
+//  - ошибка до запуска игры уходит отчётом .bug на сервер отчётов (sendReport).
+// Скрипт вставляет в index.html TeaVMBuilder.patchIndexHtml; ?diag=1 показывает панель всегда.
+// Только язык ES2017 без зависимостей: страница должна сказать причину и в старом браузере.
+(function () {
+  var KEY = 'genomeia.startup.stage';
+  var lines = [];
+  var panel = null;
+  // __GENOMEIA_DIAG — тестовая сборка одним файлом: там к адресу ?diag=1 не дописать.
+  var forced = /[?&]diag=1/.test(location.search) || !!window.__GENOMEIA_DIAG;
+
+  function show() {
+    if (!document.body) { document.addEventListener('DOMContentLoaded', show); return; }
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.style.cssText = 'position:fixed;left:0;top:0;right:0;max-height:70vh;overflow:auto;z-index:2147483647;' +
+        'background:rgba(20,0,0,0.92);color:#ffd9d0;font:12px/1.4 monospace;white-space:pre-wrap;' +
+        'word-break:break-word;padding:10px 12px;-webkit-user-select:text;user-select:text';
+      var close = document.createElement('button');
+      close.textContent = '×';
+      close.style.cssText = 'float:right;font-size:18px;margin-left:8px';
+      close.onclick = function () { panel.style.display = 'none'; };
+      panel.appendChild(close);
+      panel.appendChild(document.createElement('span'));
+      document.body.appendChild(panel);
+    }
+    panel.style.display = 'block';
+    panel.lastChild.textContent = 'Genomeia — диагностика запуска / startup diagnostics\n' + lines.join('\n');
+  }
+
+  function add(text, important) {
+    text = String(text);
+    if (text.length > 1500) text = text.slice(0, 1500) + '…';
+    lines.push(text);
+    // Открыто файлом с диска: ошибки чтения файлов ожидаемы, объяснение уже на экране загрузки
+    // (loading.js) — ни панели поверх него, ни отчёта (08.12 такой отчёт ушёл на сервер зря).
+    if (location.protocol === 'file:' && !forced) return;
+    // Графику сбросил браузер: всё, что упадёт следом, — его следствие. Экран с объяснением даёт
+    // loading.js, вместо краша уходит пометка context-lost (graphicsLost).
+    if (important && graphicsLost()) { onContextLost(); if (!forced) return; }
+    // Код игры не скачался и после повторов (loading.js): связь, а не игра — экран загрузки уже просит проверить
+    // интернет, отчёт о падении не нужен.
+    if (important && window.__genomeiaNetworkFailed && !forced) return;
+    // После исчерпания попыток оставляем на экране переведённое сообщение
+    // загрузчика, но сохраняем путь сбойного ресурса для разработчика.
+    if (important && window.__genomeiaAssetFailed && !forced) { scheduleReport(text); return; }
+    // Браузер без WebAssembly GC: игру loading.js не запускает и уже отправил пометку no-wasm-gc, а ошибки дальше —
+    // её следствие (09.12, itch-7, Chromebook на Chrome 77: «SyntaxError: Unexpected token '?'» в wasm-gc-runtime.min.js —
+    // старый движок не разбирает ?. и ??, — и вслед за пометкой ушёл ещё и отчёт как о падении). Строка остаётся в пометке.
+    if (important && window.__genomeiaNoWasmGc && !forced) return;
+    // Ошибка — экран загрузки (loading.js) убрать: иначе круг крутился бы над упавшей игрой.
+    if (important && window.genomeiaLoadingHide) window.genomeiaLoadingHide();
+    if (important) scheduleReport(text);
+    if (important || forced) show();
+  }
+
+  // ---- Отчёт об ошибке загрузки ----
+  // Игра свои падения отправляет сама (CrashHandler) — но только когда она уже запущена
+  // (BugSession). Ошибку раньше — код игры не разобрался (Safari), нет WebGL2, упала загрузка —
+  // отправляет страница: маленький .bug (заголовок genombug + zip: manifest, crash.txt, meta.json)
+  // тем же запросом, что игра (BugUploader: multipart «meta» + «bug»). Одна и та же ошибка — не
+  // чаще раза в сутки, чтобы перезагрузки страницы не засыпали отчёты.
+  var gameStarted = false, reportTimer = 0, firstError = '';
+
+  // ---- Сброс графики браузером (webglcontextlost) ----
+  // Видеокарта не справилась, браузер отнял у игры контекст WebGL (08.12, Linux, Chromium: «Debug shader
+  // compilation failed» с пустыми журналами). Событие приходит задачей позже, чем игра споткнулась о
+  // мёртвый контекст, поэтому при ошибке контекст проверяется и напрямую — но только когда игра уже
+  // создала свой: раньше getContext создал бы его сам, с чужими настройками.
+  var lostReported = false;
+  function graphicsLost() {
+    if (window.__genomeiaContextLost) return true;
+    if (!gameStarted) return false;
+    try {
+      var c = document.getElementById('canvas');
+      var gl = c && c.getContext && c.getContext('webgl2');
+      return !!(gl && gl.isContextLost && gl.isContextLost());
+    } catch (e) { return false; }
+  }
+  function onContextLost() {
+    if (window.genomeiaContextLost) window.genomeiaContextLost();
+    if (panel && !forced) panel.style.display = 'none';
+    if (lostReported) return;
+    // Safari 0e69f476: при создании WebGL сначала падает чтение строки версии,
+    // затем приходит событие сброса. Стек уже в lines и попадёт в context-lost.
+    if (reportTimer && /RuntimeError: access to a null reference/.test(firstError)) {
+      clearTimeout(reportTimer);
+      reportTimer = 0;
+    }
+    lostReported = true;
+    stage('context-lost');
+    lines.push('WebGL: контекст потерян / context lost');
+    if (location.protocol !== 'file:') setTimeout(function () { sendReport('context-lost'); }, 1500);
+  }
+  document.addEventListener('webglcontextlost', function (e) {
+    if (e.target && e.target.isConnected) onContextLost();
+  }, true);
+  function scheduleReport(text) {
+    if (gameStarted || reportTimer) return;
+    firstError = text;
+    reportTimer = setTimeout(sendReport, 1500); // собрать и строки, пришедшие следом
+  }
+  /**
+   * Таймаут до первого кадра — обычный report с кодом startup-stalled.
+   * Ошибки и таймауты повторяем раз в сутки, пометки о поддержке и сбросе WebGL — раз в неделю.
+   */
+  function sendReport(kind) {
+    kind = typeof kind === 'string' ? kind : 'crash';
+    var build = window.__GENOMEIA_BUILD || {};
+    if (!build.uploadUrl || !window.FormData || !window.fetch) return;
+    var noWebgl2 = kind === 'no-webgl2';
+    var lost = kind === 'context-lost';
+    var noGc = kind === 'no-wasm-gc';
+    var stalled = kind === 'report';
+    var note = noWebgl2 || lost || noGc || stalled;
+    var signature = (build.commit || '') + '|' + (note ? kind : firstError.slice(0, 200));
+    var storeKey = noWebgl2 ? 'genomeia.noWebgl2Report' : lost ? 'genomeia.contextLostReport'
+      : noGc ? 'genomeia.noWasmGcReport' : stalled ? 'genomeia.stallReport' : 'genomeia.loadReport';
+    var period = note && !stalled ? 7 * 86400000 : 86400000;
+    try {
+      var sent = JSON.parse(localStorage.getItem(storeKey) || '{}');
+      if (sent.sig === signature && Date.now() - sent.at < period) {
+        lines.push('(отчёт уже отправлен / already reported)');
+        if (panel) show();
+        return;
+      }
+    } catch (e) { /* без localStorage — просто отправить */ }
+    var now = new Date(), iso = now.toISOString();
+    var meta = {
+      format: 1, game: build.game || '?', kind: kind, source: 'web-loading', created: iso,
+      platform: { type: 'WebGL', browser: navigator.userAgent },
+      build: { commit: build.commit || '', branch: build.branch || '', dirty: !!build.dirty },
+      description: noWebgl2 ? 'Нет WebGL2 — игра не запускалась (устройство или браузер не поддерживает)'
+        : lost ? 'Браузер сбросил графику игры (webglcontextlost) — видеокарта не справилась'
+        : noGc ? 'Нет WebAssembly GC — браузер слишком старый, игра не запускалась'
+        : stalled ? 'startup-stalled · ' + stallInfo.stage + ' · ' + stallInfo.waitingFor + ' · ' + stallInfo.bytes + ' bytes'
+        : 'Ошибка загрузки веб-версии: ' + firstError.slice(0, 300)
+    };
+    if (stalled) meta.startup = stallInfo;
+    var manifest = ['format=1', 'game=' + meta.game, 'kind=' + kind, 'source=web-loading', 'created=' + iso,
+      'build.commit=' + meta.build.commit, 'build.branch=' + meta.build.branch, 'build.dirty=' + meta.build.dirty,
+      'platform=WebGL', 'browser=' + navigator.userAgent, 'page=' + location.href.split('?')[0]].join('\n') + '\n';
+    // Сведения загрузчика (loading.js): например, коды ответов на app.wasm.
+    (window.__genomeiaLoadNotes || []).forEach(function (note) { if (lines.indexOf(note) < 0) lines.push(note); });
+    var text = (noWebgl2 ? 'Нет WebGL2 — игра не запускалась' : lost ? 'Браузер сбросил графику игры (webglcontextlost)'
+      : noGc ? 'Нет WebAssembly GC — игра не запускалась'
+      : stalled ? meta.description
+      : 'Ошибка загрузки веб-версии (до запуска игры)') +
+      '\n\n' + lines.join('\n') + '\n';
+    var enc = new TextEncoder();
+    var zip = makeZip([
+      { name: 'manifest.properties', data: enc.encode(manifest) },
+      { name: note ? 'description.txt' : 'crash.txt', data: enc.encode(text) },
+      { name: 'meta.json', data: enc.encode(JSON.stringify(meta)) }
+    ]);
+    var bug = new Uint8Array(12 + zip.length);
+    bug.set(enc.encode('genombug'), 0);
+    bug.set([0, 0, 0, 1], 8);
+    bug.set(zip, 12);
+    var form = new FormData();
+    form.append('meta', JSON.stringify(meta));
+    var stamp = iso.replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
+    form.append('bug', new Blob([bug], { type: 'application/octet-stream' }), 'genomeia-' + stamp + '-web-load-' + kind + '.bug');
+    fetch(build.uploadUrl, { method: 'POST', body: form }).then(function (r) {
+      var ok = r.status === 201;
+      if (ok) try { localStorage.setItem(storeKey, JSON.stringify({ sig: signature, at: Date.now() })); } catch (e) {}
+      lines.push(ok ? 'Отчёт отправлен разработчику / report sent'
+        : 'Отчёт не отправлен / report not sent: HTTP ' + r.status);
+      if (!note || forced) show(); // при пометке игроку хватает текста экрана загрузки
+    }).catch(function (e) {
+      lines.push('Отчёт не отправлен / report not sent: ' + e);
+      if (note && !forced) return;
+      show();
+    });
+  }
+  // zip без сжатия (stored): только то, что нужно .bug — заголовки, CRC-32, оглавление.
+  var crcTable = null;
+  function crc32(b) {
+    if (!crcTable) {
+      crcTable = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; crcTable[n] = c >>> 0; }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < b.length; i++) crc = crcTable[(crc ^ b[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function makeZip(entries) {
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+    function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+    function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+    entries.forEach(function (e) {
+      var name = enc.encode(e.name), crc = crc32(e.data), size = e.data.length;
+      var common = [].concat(u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(size), u32(size), u16(name.length), u16(0));
+      var local = new Uint8Array([].concat(u32(0x04034b50), common));
+      parts.push(local, name, e.data);
+      central.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), common, u16(0), u16(0), u16(0), u32(0), u32(offset))), name);
+      offset += local.length + name.length + size;
+    });
+    var centralSize = central.reduce(function (s, p) { return s + p.length; }, 0);
+    var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(entries.length), u16(entries.length),
+      u32(centralSize), u32(offset), u16(0)));
+    var all = parts.concat(central, [end]), total = all.reduce(function (s, p) { return s + p.length; }, 0);
+    var out = new Uint8Array(total), at = 0;
+    all.forEach(function (p) { out.set(p, at); at += p.length; });
+    return out;
+  }
+
+  var currentStage = 'page', stallInfo = null, ready = false;
+  window.genomeiaStartupReady = function () {
+    ready = true;
+    stage('menu');
+    if (stallInfo && panel && !forced && !firstError) panel.style.display = 'none';
+  };
+  window.genomeiaStartupStalled = function (bytes, preparing) {
+    // BugSession уже мог начаться, пока игра ещё не показала первый кадр.
+    // Один отчёт на запуск, без дублей уже диагностированных сбоев.
+    if (ready || stallInfo || lostReported || firstError || document.hidden ||
+        location.protocol === 'file:' || !gc || window.__genomeiaNoWasmGc || window.__genomeiaNoWebgl2 ||
+        window.__genomeiaNetworkFailed || window.__genomeiaAssetFailed) return;
+    if (graphicsLost()) { onContextLost(); return; }
+    stallInfo = { code: 'startup-stalled', stage: currentStage, bytes: bytes,
+      waitingFor: preparing ? 'first-frame' : 'download' };
+    lines.push('Startup stalled · stage=' + currentStage + ' · bytes=' + bytes +
+      (preparing ? ' · waiting for first frame' : ' · waiting for downloads'));
+    show();
+    sendReport('report');
+  };
+  function stage(name) {
+    currentStage = name;
+    try { localStorage.setItem(KEY, name + ' @ ' + new Date().toISOString()); } catch (e) { /* приватный режим */ }
+  }
+
+  // Прошлый запуск не дошёл до меню: чаще всего игрок просто закрыл страницу во время загрузки —
+  // на экран это не выводится (автор, 08.12), строка остаётся только для отчёта и ?diag=1.
+  try {
+    var last = localStorage.getItem(KEY);
+    if (last && last.indexOf('menu ') !== 0) {
+      add('Прошлый запуск не дошёл до меню / previous launch stopped at: ' + last, false);
+    }
+  } catch (e) { /* нет localStorage */ }
+  stage('page');
+
+  add('UA: ' + navigator.userAgent);
+  if (navigator.deviceMemory) add('deviceMemory: ' + navigator.deviceMemory + ' GB');
+  if (window.__genomeiaMemoryStorage) add('localStorage закрыт браузером — настройки только в памяти / storage blocked', false);
+
+  // WebAssembly GC: модуль с одним типом struct {} — его принимает только браузер с GC.
+  var gc = false;
+  try {
+    gc = typeof WebAssembly === 'object' &&
+      WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 3, 1, 0x5f, 0]));
+  } catch (e) { gc = false; }
+  // Без GC игру loading.js не запускает и объясняет игроку словами: это не падение, а пометка no-wasm-gc
+  // (08.12: старый браузер на Android присылал отчёт как о краше).
+  add('WebAssembly GC: ' + (gc ? 'да / yes' : 'НЕТ / NO'), false);
+  if (!gc) {
+    add('Браузер не умеет WebAssembly GC: нужен Safari 18.2+, Chrome 119+ или Firefox 120+.\n' +
+      'This browser lacks WebAssembly GC: Safari 18.2+, Chrome 119+ or Firefox 120+ is required.', false);
+    if (location.protocol !== 'file:') setTimeout(function () { sendReport('no-wasm-gc'); }, 0);
+  }
+
+  try {
+    var gl = window.__genomeiaNoWebgl2 ? null : document.createElement('canvas').getContext('webgl2');
+    if (!gl) {
+      // Игру loading.js не запускает и пишет игроку, что устройство не поддерживается. Это не
+      // падение: вместо отчёта crash — короткая пометка no-webgl2, чтобы видеть, как часто бывает.
+      add('WebGL2: НЕТ / NO', false);
+      if (location.protocol !== 'file:') setTimeout(function () { sendReport('no-webgl2'); }, 0);
+    } else {
+      var need = ['EXT_color_buffer_float', 'EXT_color_buffer_half_float', 'OES_texture_float_linear', 'EXT_float_blend'];
+      var have = need.filter(function (n) { return !!gl.getExtension(n); });
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      add('WebGL2: ' + (dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) +
+        '\nрасширения / extensions: ' + have.join(', '), false);
+      // Без EXT_color_buffer_float игра сама отключает микроскоп (PlatformTuning.microscopeSupported, 09.12) — это
+      // сведение для отчёта, а не ошибка: раньше здесь была красная панель, отчёт crash и вечный экран загрузки
+      // поверх работающей игры (Firefox без расширения, проверка сборки 8c65ff93).
+      if (have.indexOf('EXT_color_buffer_float') < 0) add('Нет EXT_color_buffer_float: микроскоп выключен, мир в отладочном виде / no float buffers', false);
+      var lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext(); // проверочный контекст не должен отнимать память у игры
+    }
+  } catch (e) {
+    add('WebGL2: ошибка / error ' + e, true);
+  }
+
+  // Ошибка целиком из расширения браузера: в стеке есть адреса, и все они — moz-/chrome-/safari-web-extension://.
+  // Firefox приписывает ошибку такого скрипта самой странице (09.12, itch-8, Firefox 162: «SyntaxError: `` literal not
+  // terminated … @ index.html:243» — весь стек из sandbox/injected-web.js менеджера пользовательских скриптов, игра тут ни
+  // при чём, а ушёл отчёт как о падении загрузки). Хоть один кадр с адреса игры — ошибка наша, отчёт как раньше.
+  function fromExtension(error) {
+    var stack = error && error.stack ? String(error.stack) : '';
+    // В тексте исключения могут быть ссылки на документацию (wxt/storage).
+    // Проверяем адреса в кадрах, в том числе смешанный eval в одной строке.
+    var frames = stack.split('\n').filter(function (s) {
+      return /^\s*at\s/.test(s) || /@[a-z-]+:\/\//i.test(s) || /^\s*[a-z-]+:\/\//i.test(s);
+    });
+    var urls = frames.join('\n').match(/[a-z][a-z0-9+.-]*:\/\//ig) || [];
+    return urls.length > 0 && urls.every(function (url) {
+      return /^(moz|chrome|safari-web)-extension:\/\//i.test(url);
+    });
+  }
+
+  window.addEventListener('error', function (e) {
+    // «Script error.» без файла и без объекта ошибки — так браузер прячет ошибку скрипта с ЧУЖОГО адреса (расширение,
+    // обёртка itch.io): наши скрипты лежат на адресе страницы, и их ошибки приходят с текстом и файлом. Это сведение
+    // для отчёта, а не падение игры (09.12, itch-7, Safari 26 на Mac: два «Script error.» — красная панель и отчёт).
+    var foreign = !e.filename && !e.error && /^Script error\.?$/.test(String(e.message)) || fromExtension(e.error);
+    add('error: ' + (e.message || e) + (e.filename ? ' @ ' + e.filename + ':' + e.lineno : '') +
+      (e.error && e.error.stack ? '\n' + e.error.stack : ''), !foreign);
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    // Текст ошибки и стек вместе: в Firefox стек не начинается с текста ошибки, и отчёт без него немой (09.12,
+    // Firefox 161 на Windows ARM прислал один стек, без причины).
+    var r = e.reason, s = String(r);
+    if (r && r.stack) s = String(r.stack).indexOf(s) === 0 ? String(r.stack) : s + '\n' + r.stack;
+    add('unhandled: ' + s, !fromExtension(r));
+  });
+
+  // Исключения игры TeaVM печатает в консоль (Fatal error, стек). Этапы запуска — по её же строкам.
+  function hook(kind) {
+    var original = console[kind];
+    if (!original) return;
+    console[kind] = function () {
+      try {
+        var s = Array.prototype.map.call(arguments, function (a) {
+          return a && a.stack ? a.stack : String(a);
+        }).join(' ');
+        if (/BugSession:/.test(s)) { stage('game-started'); gameStarted = true; }
+        else if (/TissueMicroscope:/.test(s)) stage('menu');
+        // Текст краша для журнала (CrashHandler) — игра сама показывает окно отчёта, панель не нужна.
+        if (/^GenomeiaCrash:/.test(s)) return original.apply(console, arguments);
+        // База файлов не открылась (хранилище закрыто браузером, loading.js): игра идёт без сохранения — это сведение
+        // для отчёта, а не падение (09.12; и наш TeaVMLauncher, и LocalDBStorage gdx-teavm пишут об этом в System.err).
+        if (/IndexedDB/.test(s) && !/Exception|Fatal|RuntimeError/.test(s)) {
+          add(kind + ': ' + s, false);
+          return original.apply(console, arguments);
+        }
+        // Сообщение сторонней оболочки вкладки, а не исключение игры.
+        if (kind === 'log' && /^\[LOAD\] Error in initializing tab: TypeError: parent\.updateOmni is not a function$/.test(s)) {
+          add(kind + ': ' + s, false);
+        } else if (kind === 'error' || /Exception|Fatal|RuntimeError|Error:/.test(s)) add(kind + ': ' + s, true);
+      } catch (e) { /* диагностика не должна ломать игру */ }
+      return original.apply(console, arguments);
+    };
+  }
+  ['log', 'info', 'warn', 'error', 'group', 'groupCollapsed'].forEach(hook);
+
+  window.addEventListener('load', function () { stage('loading-wasm'); });
+  if (forced) show();
+})();
+        </script>
+        <script>
+// Один запрос компоновки за раз. LINK_STATUS и журнал компилятора синхронные,
+// поэтому до COMPLETION_STATUS_KHR не запрашиваем ни то, ни другое.
+window.genomeiaMenuWarmup = (function () {
+  'use strict';
+  var gl, ext, program, started;
+
+  function available() {
+    var canvas = document.getElementById('canvas');
+    gl = canvas && canvas.getContext('webgl2');
+    ext = gl && gl.getExtension('KHR_parallel_shader_compile');
+    return !!ext;
+  }
+
+  function attach(type, src) {
+    var shader = gl.createShader(type);
+    if (!shader) return false;
+    try {
+      gl.shaderSource(shader, src);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+      return true;
+    } finally {
+      // Прикреплённый шейдер останется жив до удаления программы.
+      gl.deleteShader(shader);
+    }
+  }
+
+  function release(status) {
+    if (program) gl.deleteProgram(program);
+    program = null;
+    return status;
+  }
+
+  function start(vs, fs) {
+    if (!ext || program || gl.isContextLost()) return false;
+    try {
+      program = gl.createProgram();
+      if (program && attach(gl.VERTEX_SHADER, vs) && attach(gl.FRAGMENT_SHADER, fs)) {
+        gl.linkProgram(program);
+        started = performance.now();
+        return true;
+      }
+    } catch (e) { console.warn('Menu shader', e); }
+    release(-1);
+    return false;
+  }
+
+  function poll() {
+    if (!program) return 1;
+    try {
+      if (gl.isContextLost()) return release(-1);
+      if (!gl.getProgramParameter(program, ext.COMPLETION_STATUS_KHR)) {
+        return performance.now() - started > 60000 ? release(-1) : 0;
+      }
+      return release(gl.getProgramParameter(program, gl.LINK_STATUS) ? 1 : -1);
+    } catch (e) {
+      console.warn('Menu shader', e);
+      return release(-1);
+    }
+  }
+  return { available: available, start: start, poll: poll };
+})();
+        </script>
+        <title>Genomeia</title>
+        <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+        <style>
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: #000;
+                height: 100vh;
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+            }
+            #canvas {
+                border: none;
+            }
+        </style>
+    </head>
+    <body oncontextmenu="return false">
+        <div>
+            <div id="genomeia-boot" style="position:fixed;inset:0;background:#10141a;color:#f0dfbe;padding:10vh 8vw;font:18px system-ui">Genomeia · Starting…<br>If this message stays here, the game scripts did not start. Please try opening the game directly in a new tab or another browser.</div>
+            <canvas id="canvas"></canvas>
+        </div>
+        <script>
+            async function start() {
+                let teavm = await window.genomeiaLoadWasm("app.wasm"); teavm.exports.main([]);
+            }
+            window.addEventListener("load", start);
+        </script>
+        <script type="text/javascript" charset="utf-8" src="wasm-gc-runtime.min.js"></script>
+    </body>
