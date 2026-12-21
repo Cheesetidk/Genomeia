@@ -2,10 +2,12 @@
 <html>
     <head>
         <meta charset="utf-8">
+        <!-- Only allow connections to this site, so no reports leave the page -->
+        <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:; form-action 'self'">
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
         <style>#canvas { touch-action: none; }</style>
         <script>
-window.__GENOMEIA_BUILD = {"wasmSize": 5378320, "game": "alpha-0.2.4", "commit": "a410b270f4baac72a068bba1be5e8001e349521f", "branch": "alpha-0.2.4", "dirty": true, "uploadUrl": "https://199.189.252.141/upload"};
+window.__GENOMEIA_BUILD = {"wasmSize": 5378320, "game": "alpha-0.2.4", "commit": "a410b270f4baac72a068bba1be5e8001e349521f", "branch": "alpha-0.2.4", "dirty": true};
 window.__GENOMEIA_LOADING_TEXT = {"en": {"contextLost": "The browser reset the game's graphics (the graphics card couldn't keep up). Reload the page. If it keeps happening, try the native version for PC or Android on the game page.", "load": "Loading", "localFile": "The game can't run from a file on disk: the browser won't let it read its own files. Play it on itch.io or open it through a local web server.", "mb": "MB", "noWasmGc": "Your browser is too old for the game (no WebAssembly GC). Update it (Chrome 119+, Firefox 120+, Safari 18.2+) or try the native version for PC or Android on the game page.", "noWebgl2": "Your device or browser can't run the game: WebGL2 is not available (often because hardware acceleration is turned off in the browser settings). Try the native version for PC or Android on the game page.", "of": "of", "prepare": "Preparing the game… on a phone this can take up to a minute", "stalled": "Loading has stopped. Check your connection and reload the page."}, "ru": {"contextLost": "Браузер сбросил графику игры (видеокарта не справилась). Обновите страницу. Если повторяется — попробуйте нативную версию для ПК или Android на странице игры.", "load": "Загрузка", "localFile": "Игру нельзя запустить файлом с диска: браузер не даёт ей читать свои файлы. Играйте на itch.io или откройте её через локальный веб-сервер.", "mb": "МБ", "noWasmGc": "Браузер слишком старый для игры (нет WebAssembly GC). Обновите его (Chrome 119+, Firefox 120+, Safari 18.2+) или попробуйте нативную версию для ПК или Android на странице игры.", "noWebgl2": "Это устройство или браузер не поддерживает игру аппаратно: нет WebGL2 (часто из-за выключенного аппаратного ускорения в настройках браузера). Попробуйте нативную версию для ПК или Android на странице игры.", "of": "из", "prepare": "Подготовка игры… на телефоне это может занять до минуты", "stalled": "Загрузка остановилась. Проверьте интернет и обновите страницу."}, "es": {"contextLost": "El navegador reinició los gráficos del juego (la tarjeta gráfica no pudo con ellos). Recarga la página. Si vuelve a pasar, prueba la versión nativa para PC o Android en la página del juego.", "load": "Cargando", "localFile": "El juego no puede ejecutarse desde un archivo del disco: el navegador no le deja leer sus propios archivos. Juega en itch.io o ábrelo con un servidor web local.", "mb": "MB", "noWasmGc": "Tu navegador es demasiado antiguo para el juego (sin WebAssembly GC). Actualízalo (Chrome 119+, Firefox 120+, Safari 18.2+) o prueba la versión nativa para PC o Android en la página del juego.", "noWebgl2": "Tu dispositivo o navegador no puede ejecutar el juego: WebGL2 no está disponible (a menudo porque la aceleración por hardware está desactivada en el navegador). Prueba la versión nativa para PC o Android en la página del juego.", "of": "de", "prepare": "Preparando el juego… en un teléfono puede tardar hasta un minuto", "stalled": "La carga se ha detenido. Comprueba tu conexión y recarga la página."}, "id": {"contextLost": "Browser mengatur ulang grafis game (kartu grafis tidak sanggup). Muat ulang halaman. Jika terus terjadi, coba versi asli untuk PC atau Android di halaman game.", "load": "Memuat", "localFile": "Game tidak bisa dijalankan dari file di disk: peramban tidak mengizinkannya membaca file sendiri. Mainkan di itch.io atau buka lewat server web lokal.", "mb": "MB", "noWasmGc": "Browser Anda terlalu lama untuk game ini (tidak ada WebAssembly GC). Perbarui (Chrome 119+, Firefox 120+, Safari 18.2+) atau coba versi asli untuk PC atau Android di halaman game.", "noWebgl2": "Perangkat atau peramban Anda tidak dapat menjalankan game: WebGL2 tidak tersedia (sering karena akselerasi perangkat keras dimatikan di pengaturan peramban). Coba versi asli untuk PC atau Android di halaman game.", "of": "dari", "prepare": "Menyiapkan game… di ponsel ini bisa memakan waktu hingga satu menit", "stalled": "Pemuatan berhenti. Periksa koneksi Anda lalu muat ulang halaman."}, "de": {"contextLost": "Der Browser hat die Grafik des Spiels zurückgesetzt (die Grafikkarte kam nicht mit). Lade die Seite neu. Passiert es wieder, probiere die native Version für PC oder Android auf der Spielseite.", "load": "Laden", "localFile": "Das Spiel kann nicht als Datei von der Festplatte laufen: Der Browser lässt es seine eigenen Dateien nicht lesen. Spiele auf itch.io oder öffne es über einen lokalen Webserver.", "mb": "MB", "noWasmGc": "Dein Browser ist zu alt für das Spiel (kein WebAssembly GC). Aktualisiere ihn (Chrome 119+, Firefox 120+, Safari 18.2+) oder probiere die native Version für PC oder Android auf der Spielseite.", "noWebgl2": "Dein Gerät oder Browser kann das Spiel nicht ausführen: WebGL2 ist nicht verfügbar (oft, weil die Hardwarebeschleunigung in den Browsereinstellungen ausgeschaltet ist). Probiere die native Version für PC oder Android auf der Spielseite.", "of": "von", "prepare": "Spiel wird vorbereitet… auf dem Handy kann das bis zu einer Minute dauern", "stalled": "Das Laden ist stehen geblieben. Prüfe deine Verbindung und lade die Seite neu."}, "fr": {"contextLost": "Le navigateur a réinitialisé les graphismes du jeu (la carte graphique n'a pas suivi). Rechargez la page. Si cela se reproduit, essayez la version native pour PC ou Android sur la page du jeu.", "load": "Chargement", "localFile": "Le jeu ne peut pas se lancer depuis un fichier sur le disque : le navigateur ne le laisse pas lire ses propres fichiers. Jouez sur itch.io ou ouvrez-le via un serveur web local.", "mb": "Mo", "noWasmGc": "Votre navigateur est trop ancien pour le jeu (pas de WebAssembly GC). Mettez-le à jour (Chrome 119+, Firefox 120+, Safari 18.2+) ou essayez la version native pour PC ou Android sur la page du jeu.", "noWebgl2": "Votre appareil ou navigateur ne peut pas lancer le jeu : WebGL2 n’est pas disponible (souvent parce que l’accélération matérielle est désactivée dans le navigateur). Essayez la version native pour PC ou Android sur la page du jeu.", "of": "sur", "prepare": "Préparation du jeu… sur un téléphone, cela peut prendre jusqu’à une minute", "stalled": "Le chargement s’est arrêté. Vérifiez votre connexion et rechargez la page."}, "it": {"contextLost": "Il browser ha reimpostato la grafica del gioco (la scheda grafica non ce l'ha fatta). Ricarica la pagina. Se succede ancora, prova la versione nativa per PC o Android nella pagina del gioco.", "load": "Caricamento", "localFile": "Il gioco non può essere avviato da un file sul disco: il browser non gli permette di leggere i propri file. Gioca su itch.io o aprilo tramite un server web locale.", "mb": "MB", "noWasmGc": "Il tuo browser è troppo vecchio per il gioco (manca WebAssembly GC). Aggiornalo (Chrome 119+, Firefox 120+, Safari 18.2+) o prova la versione nativa per PC o Android nella pagina del gioco.", "noWebgl2": "Il tuo dispositivo o browser non può eseguire il gioco: WebGL2 non è disponibile (spesso perché l’accelerazione hardware è disattivata nel browser). Prova la versione nativa per PC o Android nella pagina del gioco.", "of": "di", "prepare": "Preparazione del gioco… su un telefono può richiedere fino a un minuto", "stalled": "Il caricamento si è interrotto. Controlla la connessione e ricarica la pagina."}, "pl": {"contextLost": "Przeglądarka zresetowała grafikę gry (karta graficzna nie nadążyła). Odśwież stronę. Jeśli to się powtarza, wypróbuj natywną wersję na PC lub Androida na stronie gry.", "load": "Wczytywanie", "localFile": "Gry nie da się uruchomić z pliku na dysku: przeglądarka nie pozwala jej czytać własnych plików. Zagraj na itch.io albo otwórz ją przez lokalny serwer WWW.", "mb": "MB", "noWasmGc": "Twoja przeglądarka jest za stara na tę grę (brak WebAssembly GC). Zaktualizuj ją (Chrome 119+, Firefox 120+, Safari 18.2+) lub wypróbuj natywną wersję na PC lub Androida na stronie gry.", "noWebgl2": "To urządzenie lub przeglądarka nie obsługuje gry sprzętowo: brak WebGL2 (często z powodu wyłączonej akceleracji sprzętowej w ustawieniach przeglądarki). Wypróbuj natywną wersję na PC lub Androida na stronie gry.", "of": "z", "prepare": "Przygotowywanie gry… na telefonie może to potrwać do minuty", "stalled": "Wczytywanie zatrzymało się. Sprawdź połączenie i odśwież stronę."}, "pt": {"contextLost": "O navegador reiniciou os gráficos do jogo (a placa de vídeo não aguentou). Recarregue a página. Se continuar acontecendo, experimente a versão nativa para PC ou Android na página do jogo.", "load": "Carregando", "localFile": "O jogo não pode ser executado a partir de um arquivo no disco: o navegador não deixa ele ler os próprios arquivos. Jogue no itch.io ou abra por um servidor web local.", "mb": "MB", "noWasmGc": "Seu navegador é antigo demais para o jogo (sem WebAssembly GC). Atualize-o (Chrome 119+, Firefox 120+, Safari 18.2+) ou experimente a versão nativa para PC ou Android na página do jogo.", "noWebgl2": "Seu dispositivo ou navegador não consegue rodar o jogo: o WebGL2 não está disponível (muitas vezes porque a aceleração de hardware está desligada no navegador). Experimente a versão nativa para PC ou Android na página do jogo.", "of": "de", "prepare": "Preparando o jogo… no celular isso pode levar até um minuto", "stalled": "O carregamento parou. Verifique sua conexão e recarregue a página."}, "vi": {"contextLost": "Trình duyệt đã đặt lại đồ họa của trò chơi (card đồ họa không đáp ứng kịp). Hãy tải lại trang. Nếu vẫn lặp lại, hãy thử phiên bản gốc cho PC hoặc Android trên trang trò chơi.", "load": "Đang tải", "localFile": "Không thể chạy trò chơi từ tệp trên ổ đĩa: trình duyệt không cho nó đọc các tệp của chính mình. Hãy chơi trên itch.io hoặc mở qua một máy chủ web cục bộ.", "mb": "MB", "noWasmGc": "Trình duyệt của bạn quá cũ để chơi (không có WebAssembly GC). Hãy cập nhật (Chrome 119+, Firefox 120+, Safari 18.2+) hoặc thử phiên bản gốc cho PC hoặc Android trên trang trò chơi.", "noWebgl2": "Thiết bị hoặc trình duyệt của bạn không chạy được trò chơi: không có WebGL2 (thường do tăng tốc phần cứng bị tắt trong cài đặt trình duyệt). Hãy thử phiên bản gốc cho PC hoặc Android trên trang trò chơi.", "of": "/", "prepare": "Đang chuẩn bị trò chơi… trên điện thoại có thể mất tới một phút", "stalled": "Quá trình tải đã dừng. Hãy kiểm tra kết nối và tải lại trang."}, "tr": {"contextLost": "Tarayıcı oyunun grafiklerini sıfırladı (ekran kartı yetişemedi). Sayfayı yenileyin. Tekrarlarsa oyun sayfasındaki PC veya Android için yerel sürümü deneyin.", "load": "Yükleniyor", "localFile": "Oyun diskteki bir dosyadan çalıştırılamaz: tarayıcı kendi dosyalarını okumasına izin vermiyor. itch.io üzerinde oynayın ya da yerel bir web sunucusuyla açın.", "mb": "MB", "noWasmGc": "Tarayıcınız oyun için çok eski (WebAssembly GC yok). Güncelleyin (Chrome 119+, Firefox 120+, Safari 18.2+) veya oyun sayfasındaki PC veya Android için yerel sürümü deneyin.", "noWebgl2": "Cihazınız veya tarayıcınız oyunu çalıştıramıyor: WebGL2 yok (çoğu zaman tarayıcı ayarlarında donanım hızlandırma kapalı olduğu için). Oyun sayfasındaki PC veya Android için yerel sürümü deneyin.", "of": "/", "prepare": "Oyun hazırlanıyor… telefonda bu bir dakikaya kadar sürebilir", "stalled": "Yükleme durdu. Bağlantınızı kontrol edip sayfayı yenileyin."}, "sah": {"contextLost": "Браузер оонньуу графикатын саҥаттан холбоото (видеокарта кыайбата). Сирэйи саҥаттан аһыҥ. Хатыланнаҕына, оонньуу сирэйигэр ПК эбэтэр Android туһунан нативнай барылын боруобалааҥ.", "load": "Хачайдааһын", "localFile": "Оонньууну дискэттэн билэнэн саҕалыыр сатаммат: браузер кини бэйэтин билэлэрин ааҕарыгар көҥүллээбэт. itch.io-ҕа оонньооҥ эбэтэр локальнай веб-сервер нөҥүө арыйыҥ.", "mb": "МБ", "noWasmGc": "Браузер оонньуу туһугар наһаа эргэ (WebAssembly GC суох). Саҥардыҥ (Chrome 119+, Firefox 120+, Safari 18.2+) эбэтэр оонньуу сирэйигэр ПК эбэтэр Android туһунан нативнай барылын боруобалааҥ.", "noWebgl2": "Бу тэрил эбэтэр браузер оонньууну аппаратнай өттүнэн өйөөбөт: WebGL2 суох (үксүгэр браузер туруорууларыгар аппаратнай түргэтэтии араарыллыбыт буолан). Оонньуу сирэйигэр ПК эбэтэр Android туһугар нативнай барылы боруобалааҥ.", "of": "иһиттэн", "prepare": "Оонньуу бэлэмнэнэр… төлөпүөҥҥэ бу биир мүнүүтэҕэ диэри ылыан сөп", "stalled": "Хачайдааһын тохтоото. Интернеккитин бэрэбиэркэлээҥ уонна сирэйи саҥардыҥ."}, "ja": {"contextLost": "ブラウザがゲームのグラフィックをリセットしました（グラフィックカードが処理しきれませんでした）。ページを再読み込みしてください。繰り返す場合は、ゲームページのPC版またはAndroid版をお試しください。", "load": "読み込み中", "localFile": "ディスク上のファイルからはゲームを起動できません。ブラウザーがゲーム自身のファイルの読み込みを許可しないためです。itch.ioで遊ぶか、ローカルのWebサーバーで開いてください。", "mb": "MB", "noWasmGc": "このブラウザはゲームには古すぎます（WebAssembly GC 非対応）。ブラウザを更新するか（Chrome 119+、Firefox 120+、Safari 18.2+）、ゲームページのPC版またはAndroid版をお試しください。", "noWebgl2": "このデバイスまたはブラウザーではゲームを実行できません。WebGL2が使えません(ブラウザー設定でハードウェアアクセラレーションがオフになっていることがよくあります)。ゲームのページにあるPC版またはAndroid版をお試しください。", "of": "/", "prepare": "ゲームを準備しています… スマートフォンでは最大1分かかることがあります", "stalled": "読み込みが止まりました。接続を確認して、ページを再読み込みしてください。"}, "ko": {"contextLost": "브라우저가 게임 그래픽을 초기화했습니다(그래픽 카드가 감당하지 못했습니다). 페이지를 새로고침하세요. 계속 반복되면 게임 페이지에서 PC 또는 Android용 네이티브 버전을 사용해 보세요.", "load": "불러오는 중", "localFile": "디스크의 파일로는 게임을 실행할 수 없습니다. 브라우저가 게임이 자신의 파일을 읽지 못하게 합니다. itch.io에서 플레이하거나 로컬 웹 서버로 여세요.", "mb": "MB", "noWasmGc": "브라우저가 게임을 실행하기에 너무 오래되었습니다(WebAssembly GC 없음). 브라우저를 업데이트하거나(Chrome 119+, Firefox 120+, Safari 18.2+) 게임 페이지에서 PC 또는 Android용 네이티브 버전을 사용해 보세요.", "noWebgl2": "이 기기나 브라우저에서는 게임을 실행할 수 없습니다. WebGL2를 사용할 수 없습니다(브라우저 설정에서 하드웨어 가속이 꺼져 있는 경우가 많습니다). 게임 페이지에서 PC 또는 Android용 버전을 사용해 보세요.", "of": "/", "prepare": "게임을 준비하는 중… 휴대폰에서는 최대 1분이 걸릴 수 있습니다", "stalled": "불러오기가 멈췄습니다. 연결을 확인하고 페이지를 새로 고치세요."}, "zh": {"contextLost": "网页关闭了游戏的图形(显卡跟不上)。请刷新页面。如果再次出现，请在游戏页面试试 PC 或 Android 版本。", "load": "正在加载", "localFile": "无法从磁盘上的文件运行游戏：网页不能读取游戏自己的文件。请在 itch.io 上游玩，或通过本地网页服务器打开。", "mb": "MB", "noWasmGc": "此网页程序太旧，无法运行游戏(没有 WebAssembly GC)。请更新(Chrome 119+、Firefox 120+、Safari 18.2+)，或在游戏页面试试 PC 或 Android 版本。", "noWebgl2": "此设备或网页不支持运行游戏：没有 WebGL2(常常是因为在设置中关闭了硬件加速)。请在游戏页面试试 PC 或 Android 版本。", "of": "/", "prepare": "正在准备游戏… 在手机上可能需要一分钟", "stalled": "加载已停止。请检查网络连接并刷新页面。"}};
 // Экран загрузки поверх холста — до первого кадра меню.
 //
@@ -133,21 +135,19 @@ window.__GENOMEIA_LOADING_TEXT = {"en": {"contextLost": "The browser reset the g
   }
 
   var style = document.createElement('style');
-  style.textContent =
-    '#genomeia-loading{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;' +
-    'justify-content:center;gap:18px;background:#0b0b10;color:#d8c9a0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;' +
-    'transition:opacity .35s ease}' +
-    '#genomeia-loading.done{opacity:0;pointer-events:none}' +
-    '#genomeia-loading .t{font-size:28px;font-weight:700;letter-spacing:.12em;color:#b9a473}' +
-    '#genomeia-loading .s{width:44px;height:44px;border-radius:50%;border:4px solid rgba(185,164,115,.2);' +
-    'border-top-color:#b9a473;animation:genomeia-spin .9s linear infinite;will-change:transform}' +
-    '#genomeia-loading .b{width:min(320px,70vw);height:6px;border-radius:3px;background:rgba(185,164,115,.18);overflow:hidden}' +
-    '#genomeia-loading .b i{display:block;height:100%;width:0;background:#b9a473;transition:width .2s}' +
-    '#genomeia-loading .m{min-height:1.4em;text-align:center;padding:0 16px;opacity:.85;font-variant-numeric:tabular-nums}' +
-    '@keyframes genomeia-spin{to{transform:rotate(360deg)}}';
+  style.textContent = "#genomeia-loading{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 22% 24%,rgba(120,30,170,.28),transparent 42%),radial-gradient(circle at 80% 78%,rgba(20,120,110,.22),transparent 40%),#08070f;color:#cfd6ff;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:opacity .35s ease}#genomeia-loading.done{opacity:0;pointer-events:none}#genomeia-loading .t{font-size:clamp(26px,7vw,40px);font-weight:300;letter-spacing:.34em;margin-right:-.34em;color:#eef0ff;text-shadow:0 0 18px #6a3cff}#genomeia-loading .s{display:flex;align-items:center;height:90px}#genomeia-loading .s b{width:22px;height:25px;margin-left:-8px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:genomeia-swim 1.6s ease-in-out infinite alternate;will-change:transform}#genomeia-loading .b{width:min(340px,74vw);height:4px;border-radius:2px;background:rgba(140,150,255,.16);overflow:hidden}#genomeia-loading .b i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1ec8ff,#4a3cff,#c32bff);transition:width .2s}#genomeia-loading .m{min-height:1.5em;max-width:560px;text-align:center;padding:0 20px;white-space:pre-line;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#genomeia-loading.halted .s b{animation-play-state:paused;filter:grayscale(.8) brightness(.6)}@keyframes genomeia-swim{from{transform:translateY(-22px)}to{transform:translateY(22px)}}@media (prefers-reduced-motion:reduce){#genomeia-loading .s b{animation:none}}";
   document.head.appendChild(style);
 
   var root, bar, msg;
+  function snake() {
+    var colors = ['#1ec8ff', '#2a6bff', '#4a3cff', '#8a2bff', '#c32bff'], out = '';
+    for (var i = 0; i < 18; i++) {
+      var size = (0.45 + i / 30).toFixed(2);
+      out += '<b style="background:' + colors[Math.floor(i / 2) % 5] + ';animation-delay:' + (-3.2 + (17 - i) * 0.16).toFixed(2) +
+        's;zoom:' + size + '"></b>';
+    }
+    return out;
+  }
   function build() {
     var fallback = document.getElementById('genomeia-boot');
     if (fallback && fallback.parentNode) fallback.parentNode.removeChild(fallback);
@@ -156,7 +156,7 @@ window.__GENOMEIA_LOADING_TEXT = {"en": {"contextLost": "The browser reset the g
     if (finished) return;
     root = document.createElement('div');
     root.id = 'genomeia-loading';
-    root.innerHTML = '<div class="t">GENOMEIA</div><div class="s"></div><div class="b"><i></i></div><div class="m"></div>';
+    root.innerHTML = '<div class="t">GENOMEIA</div><div class="s">' + snake() + '</div><div class="b"><i></i></div><div class="m"></div>';
     bar = root.querySelector('.b i');
     msg = root.querySelector('.m');
     msg.textContent = T.load + '…';
@@ -172,11 +172,10 @@ window.__GENOMEIA_LOADING_TEXT = {"en": {"contextLost": "The browser reset the g
   function stop(text) {
     if (stopped || finished || !root) return;
     stopped = true;
-    root.querySelector('.s').style.animation = 'none';
-    root.querySelector('.s').style.borderTopColor = 'rgba(185,164,115,.2)';
+    root.classList.add('halted');
     root.querySelector('.b').style.display = 'none';
-    msg.style.maxWidth = '560px';
-    msg.textContent = text || '';
+    var failed = (window.__genomeiaLoadNotes || []).filter(function (n) { return /HTTP|missing/.test(n); });
+    msg.textContent = (text || '') + (failed.length ? '\n\nFiles that did not load:\n' + failed.slice(0, 6).join('\n') : '');
   }
   window.genomeiaLoadingStop = stop;
   window.genomeiaLoadFailed = function () { window.__genomeiaAssetFailed = true; stop(T.stalled); };
@@ -213,12 +212,12 @@ window.__GENOMEIA_LOADING_TEXT = {"en": {"contextLost": "The browser reset the g
     if (!root || !root.parentNode) {
       root = document.createElement('div');
       root.id = 'genomeia-loading';
-      root.innerHTML = '<div class="t">GENOMEIA</div><div class="s"></div><div class="b"><i></i></div><div class="m"></div>';
+      root.innerHTML = '<div class="t">GENOMEIA</div><div class="s">' + snake() + '</div><div class="b"><i></i></div><div class="m"></div>';
       bar = root.querySelector('.b i');
       msg = root.querySelector('.m');
       document.body.appendChild(root);
     }
-    root.classList.remove('done');
+    root.classList.remove('done', 'halted');
     finished = false;
     stopped = false;
     stop(T.contextLost || 'The browser reset the graphics. Reload the page.');
@@ -236,6 +235,13 @@ window.__GENOMEIA_LOADING_TEXT = {"en": {"contextLost": "The browser reset the g
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   document.addEventListener('webglcontextlost', function (e) {
     if (e.target && e.target.isConnected) contextLost();
+  }, true);
+
+  window.addEventListener('error', function (e) {
+    var el = e.target;
+    if (!el || el.tagName !== 'SCRIPT') return;
+    (window.__genomeiaLoadNotes = window.__genomeiaLoadNotes || []).push('missing: ' + el.getAttribute('src'));
+    stop(T.stalled);
   }, true);
 
   // ---- байты ----
@@ -451,7 +457,12 @@ window.__GENOMEIA_LOADING_TEXT = {"en": {"contextLost": "The browser reset the g
   };
 
   // Размеры файлов предзагрузки — из того же списка, что читает gdx-teavm.
-  fetch0.call(window, 'assets/preload.txt').then(function (r) { return r.ok ? r.text() : ''; }).then(function (text) {
+  fetch0.call(window, 'assets/preload.txt').then(function (r) {
+    if (r.ok) return r.text();
+    (window.__genomeiaLoadNotes = window.__genomeiaLoadNotes || []).push('assets/preload.txt: HTTP ' + r.status);
+    stop(T.stalled);
+    return '';
+  }).then(function (text) {
     var map = {}, sum = 0;
     text.split('\n').forEach(function (line) {
       var t = line.split(':');
@@ -911,7 +922,7 @@ window.genomeiaMenuWarmup = (function () {
     </head>
     <body oncontextmenu="return false">
         <div>
-            <div id="genomeia-boot" style="position:fixed;inset:0;background:#10141a;color:#f0dfbe;padding:10vh 8vw;font:18px system-ui">Genomeia · Starting…<br>If this message stays here, the game scripts did not start. Please try opening the game directly in a new tab or another browser.</div>
+            <div id="genomeia-boot" style="position:fixed;inset:0;background:#08070f;color:#cfd6ff;padding:10vh 8vw;font:18px system-ui">Genomeia · Starting…<br>If this message stays here, the game scripts did not start. Please try opening the game directly in a new tab or another browser.</div>
             <canvas id="canvas"></canvas>
         </div>
         <script>
