@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genomeia</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#08070f;color:#cfd6ff;font:15px/1.5 system-ui,sans-serif}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+background:radial-gradient(circle at 22% 24%,rgba(120,30,170,.28),transparent 42%),radial-gradient(circle at 80% 78%,rgba(20,120,110,.22),transparent 40%)}
+h1{margin:0 -.34em 0 0;font-size:clamp(26px,7vw,40px);font-weight:300;letter-spacing:.34em;color:#eef0ff;text-shadow:0 0 18px #6a3cff}
+#bar{width:min(340px,74vw);height:4px;background:rgba(140,150,255,.16)}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1ec8ff,#4a3cff,#c32bff)}
+#msg{margin:0;padding:0 20px;text-align:center}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<div id="load"><h1>GENOMEIA</h1><div id="bar"><i></i></div><p id="msg">Starting…</p></div>
+<script>
+const VERSION = 'ef8b31e3c836', PARTS = [["data1.bin", 10485760], ["data2.bin", 9423407]];
+const TYPES = {html: 'text/html;charset=utf-8', js: 'text/javascript', wasm: 'application/wasm', json: 'application/json', png: 'image/png', ogg: 'audio/ogg'};
+const msg = document.getElementById('msg'), bar = document.querySelector('#bar i');
+
+async function install(cache) {
+  const total = PARTS.reduce((s, p) => s + p[1], 0), chunks = [];
+  let got = 0;
+  for (const [name] of PARTS) {
+    const r = await fetch(name + '?v=' + VERSION);
+    if (!r.ok) throw new Error(name + ': HTTP ' + r.status);
+    const reader = r.body.getReader();
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      got += value.length;
+      bar.style.width = Math.min(100, got / total * 100) + '%';
+      msg.textContent = 'Downloading ' + (got / 1048576).toFixed(1) + ' of ' + (total / 1048576).toFixed(1) + ' MB';
+    }
+  }
+  if (got !== total) throw new Error('A data file is incomplete or out of date. Upload all of them again.');
+  msg.textContent = 'Unpacking…';
+  const data = await new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const length = new DataView(data).getUint32(0, true);
+  let at = 4 + length;
+  for (const [path, size] of JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, length)))) {
+    const type = TYPES[path.split('.').pop()] || 'application/octet-stream';
+    await cache.put(new URL(path, location.href).href, new Response(new Uint8Array(data, at, size), {headers: {'Content-Type': type, 'Content-Length': size}}));
+    at += size;
+  }
+  await cache.put(new URL('version', location.href).href, new Response(VERSION));
+}
+
+async function start() {
+  if (!('serviceWorker' in navigator) || !window.DecompressionStream)
+    throw new Error('This browser cannot run the packed version. Try a normal (not private) window in an up-to-date browser.');
+  await navigator.serviceWorker.register('sw.js');
+  const reg = await navigator.serviceWorker.ready;
+  const name = 'genomeia:' + reg.scope;
+  let cache = await caches.open(name);
+  const saved = await cache.match(new URL('version', location.href).href);
+  if (!saved || await saved.text() !== VERSION) {
+    await caches.delete(name);
+    cache = await caches.open(name);
+    await install(cache);
+  }
+  const frame = document.createElement('iframe');
+  frame.src = 'index-wasm.html';
+  frame.allow = 'fullscreen; autoplay; clipboard-read; clipboard-write';
+  frame.onload = () => { document.getElementById('load').remove(); frame.contentWindow.focus(); };
+  document.body.appendChild(frame);
+}
+start().catch(e => { msg.textContent = 'Could not load: ' + e.message; });
+</script>
+</body>
+</html>
