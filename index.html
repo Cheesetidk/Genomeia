@@ -16,10 +16,11 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
-<div id="load"><h1>GENOMEIA</h1><div id="bar"><i></i></div><p id="msg">Starting…</p></div>
+<div id="load"><h1>GENOMEIA</h1><div id="bar"><i></i></div><p id="msg">Starting…</p><small id="ver" style="opacity:.45"></small></div>
 <script>
 const VERSION = 'ef8b31e3c836', PARTS = [["data1.bin", 10485760], ["data2.bin", 9423407]];
 const TYPES = {html: 'text/html;charset=utf-8', js: 'text/javascript', wasm: 'application/wasm', json: 'application/json', png: 'image/png', ogg: 'audio/ogg'};
+document.getElementById('ver').textContent = 'packed build ' + VERSION;
 const msg = document.getElementById('msg'), bar = document.querySelector('#bar i');
 
 async function install(cache) {
@@ -63,6 +64,14 @@ async function start() {
     await caches.delete(name);
     cache = await caches.open(name);
     await install(cache);
+  }
+  if (!navigator.serviceWorker.controller)
+    await Promise.race([new Promise(r => navigator.serviceWorker.addEventListener('controllerchange', r, {once: true})), new Promise(r => setTimeout(r, 2500))]);
+  for (const f of ['assets/preload.txt', 'index-wasm.html']) {
+    const r = await fetch(f + '?check').catch(() => null);
+    if (!r || !r.ok || (f.endsWith('.txt') && (await r.text()).length < 100))
+      throw new Error(f + ' is not being served (' + (r ? 'HTTP ' + r.status : 'network error') + '). ' +
+        (navigator.serviceWorker.controller ? 'Try again in a minute.' : 'The helper script is not controlling this page. Reload normally (not Ctrl+Shift+R) or close other tabs of this site.'));
   }
   const frame = document.createElement('iframe');
   frame.src = 'index-wasm.html';
